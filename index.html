@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focusly — Révise mieux, en moins de temps</title>
+<meta name="description" content="Focusly organise tes révisions, bloque les distractions et te montre tes progrès.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #17151f;
+    --muted: #5f5b6b;
+    --accent: #5b3df5;
+    --accent-soft: #ece8ff;
+    --card: #ffffff;
+    --line: #e7e4ee;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav { padding: 22px 0; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; color: #fff; font-size: 0.95rem; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    font-weight: 600; font-size: 0.95rem; border: none; cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 20px rgba(91,61,245,.28); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(91,61,245,.35); }
+  .btn-ghost { background: transparent; border: 1px solid var(--line); }
+
+  /* Hero */
+  .hero { padding: 70px 0 60px; text-align: center; }
+  .pill { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; max-width: 800px; margin: 0 auto 20px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 1.2rem; color: var(--muted); max-width: 580px; margin: 0 auto 34px; }
+  .hero .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .proof { margin-top: 26px; color: var(--muted); font-size: 0.9rem; }
+
+  section { padding: 80px 0; }
+  .section-title { text-align: center; margin-bottom: 48px; }
+  .section-title h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px; }
+  .section-title p { color: var(--muted); font-size: 1.08rem; }
+
+  /* Benefits */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .benefit { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .benefit .icon { width: 48px; height: 48px; border-radius: 14px; background: var(--accent-soft); display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 18px; }
+  .benefit h3 { font-size: 1.2rem; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .benefit p { color: var(--muted); }
+
+  /* Screens */
+  .screens { background: #f1eefb; }
+  .phone-row { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+  .phone { width: 240px; background: var(--ink); border-radius: 36px; padding: 12px; box-shadow: 0 24px 50px rgba(23,21,31,.18); }
+  .phone:nth-child(2) { transform: translateY(-24px); }
+  .screen { background: #fff; border-radius: 26px; height: 440px; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+  .screen .top { font-size: 0.72rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .screen .big { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+  .timer { margin: 18px auto; width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(var(--accent) 0 68%, var(--accent-soft) 68% 100%); display: grid; place-items: center; }
+  .timer div { width: 118px; height: 118px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 1.7rem; font-weight: 800; }
+  .row { background: #f6f4fb; border-radius: 12px; padding: 12px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; }
+  .row b { font-weight: 600; }
+  .tag { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 9px; font-size: 0.7rem; font-weight: 700; }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding: 10px 4px 0; }
+  .bars span { flex: 1; background: var(--accent-soft); border-radius: 8px 8px 4px 4px; }
+  .bars span.on { background: var(--accent); }
+  .caption { text-align: center; margin-top: 14px; font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+
+  /* Signup */
+  .signup-card { max-width: 620px; margin: 0 auto; background: var(--ink); color: #fff; border-radius: 28px; padding: 50px 40px; text-align: center; }
+  .signup-card h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -0.03em; margin-bottom: 10px; }
+  .signup-card p { color: #bdb8cc; margin-bottom: 30px; }
+  form { display: flex; flex-direction: column; gap: 12px; }
+  input { width: 100%; padding: 15px 18px; border-radius: 14px; border: 1px solid #3a3648; background: #24212f; color: #fff; font-size: 1rem; }
+  input::placeholder { color: #8d889e; }
+  input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  form .btn { padding: 15px; font-size: 1rem; }
+  .success { display: none; background: #1f3b2c; color: #b8f0cf; border-radius: 14px; padding: 16px; font-weight: 600; }
+  .fine { font-size: 0.8rem; color: #8d889e; margin-top: 14px; }
+
+  footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 600px) {
+    .phone:nth-child(2) { transform: none; }
+    .signup-card { padding: 38px 22px; }
+    nav .btn-ghost { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><div class="logo-mark">F</div>Focusly</div>
+    <a href="#inscription" class="btn btn-ghost">Accès anticipé</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="pill">Bientôt sur iOS et Android</div>
+    <h1>Révise mieux,<br><span>en moins de temps.</span></h1>
+    <p>Focusly planifie tes révisions, coupe les distractions et te montre tes progrès jour après jour.</p>
+    <div class="ctas">
+      <a href="#inscription" class="btn btn-primary">Je m'inscris gratuitement</a>
+      <a href="#benefices" class="btn btn-ghost">Découvrir l'app</a>
+    </div>
+    <div class="proof">Déjà plus de 2 000 étudiants sur la liste d'attente</div>
+  </div>
+</header>
+
+<section id="benefices">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Tout ce qu'il faut pour rester concentré</h2>
+      <p>Trois outils simples, pensés pour les étudiants.</p>
+    </div>
+    <div class="grid-3">
+      <div class="benefit">
+        <div class="icon">⏱️</div>
+        <h3>Sessions de focus</h3>
+        <p>Des sessions chronométrées avec pauses intégrées, et les notifications coupées pendant que tu bosses.</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">🗓️</div>
+        <h3>Planning automatique</h3>
+        <p>Indique tes dates d'examen : Focusly répartit tes révisions sur les jours qui restent.</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">📈</div>
+        <h3>Progrès visibles</h3>
+        <p>Suis tes heures de travail par matière et garde ta série de jours d'affilée.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screens">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Un aperçu de l'app</h2>
+      <p>Simple, clair, sans rien de superflu.</p>
+    </div>
+    <div class="phone-row">
+      <div>
+        <div class="phone"><div class="screen">
+          <div class="top">Session en cours</div>
+          <div class="big">Maths — Analyse</div>
+          <div class="timer"><div>17:24</div></div>
+          <div class="row"><b>Pause dans</b><span class="tag">8 min</span></div>
+          <div class="row"><b>Notifications</b><span class="tag">Coupées</span></div>
+        </div></div>
+        <div class="caption">Sessions de focus</div>
+      </div>
+      <div>
+        <div class="phone"><div class="screen">
+          <div class="top">Aujourd'hui</div>
+          <div class="big">Ton planning</div>
+          <div class="row"><b>09:00 · Anglais</b><span class="tag">45 min</span></div>
+          <div class="row"><b>10:00 · Maths</b><span class="tag">1 h</span></div>
+          <div class="row"><b>14:00 · Histoire</b><span class="tag">30 min</span></div>
+          <div class="row"><b>16:00 · Physique</b><span class="tag">1 h</span></div>
+          <div class="row"><b>Examen de maths</b><span class="tag">J-6</span></div>
+        </div></div>
+        <div class="caption">Planning automatique</div>
+      </div>
+      <div>
+        <div class="phone"><div class="screen">
+          <div class="top">Cette semaine</div>
+          <div class="big">12 h 40 de focus</div>
+          <div class="bars">
+            <span style="height:40%"></span><span style="height:65%"></span><span style="height:50%"></span>
+            <span class="on" style="height:90%"></span><span style="height:70%"></span><span style="height:35%"></span><span style="height:55%"></span>
+          </div>
+          <div class="row"><b>Série en cours</b><span class="tag">🔥 9 jours</span></div>
+          <div class="row"><b>Matière n°1</b><span class="tag">Maths</span></div>
+        </div></div>
+        <div class="caption">Suivi des progrès</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inscription">
+  <div class="wrap">
+    <div class="signup-card">
+      <h2>Rejoins la liste d'attente</h2>
+      <p>Sois parmi les premiers à tester Focusly, gratuitement.</p>
+      <form id="signup">
+        <input type="text" name="name" placeholder="Ton prénom" required>
+        <input type="email" name="email" placeholder="Ton adresse e-mail" required>
+        <button type="submit" class="btn btn-primary">Je réserve ma place</button>
+      </form>
+      <div class="success" id="success">Merci ! Tu es bien inscrit·e, on te prévient dès le lancement.</div>
+      <div class="fine">Pas de spam. Désinscription en un clic.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Focusly. Fait avec soin pour les étudiants.</div>
+</footer>
+
+<script>
+  document.getElementById('signup').addEventListener('submit', function (e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+  });
+</script>
+</body>
+</html>
